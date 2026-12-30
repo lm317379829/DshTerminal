@@ -25,25 +25,9 @@ pnpm run build
 
 ## 安装
 
-本插件面向 dsh 的 `web` profile，安装与宿主壳无关：
+本包使用新版 DSH bundle 插件契约，兼容范围从 `0.4.0-rc.1` 起。先按上面的步骤在本地构建，再在 DSH 插件管理器中选择安装本地 bundle，并指向本包目录。包内的 `cordis.patch.yml` 会注册 Host 插件；`package.json` 中的 `dsh.bundle.patch` 声明由 DSH 自动读取，不需要手工编辑 profile 配置。
 
-```powershell
-# 在本包根目录执行；DSH_HOME 决定安装到哪个 harness home（缺省 ~/.dsh）
-dsh plugin --profile web add link:.
-```
-
-`dsh plugin add` 只记录依赖，还需要在 profile 的补丁层插入 loader entry，
-宿主进程启动时才会扫描到本插件的 `dsh.client` 行：
-
-```yaml
-# $DSH_HOME/profiles/web/cordis.patch.yml
-- insert:
-    - id: terminal
-      name: dsh-terminal
-```
-
-挂载 id 来自 `package.json` 的 `dsh.gui.mountId`（本插件为 `terminal`）。
-随后重启 dsh 宿主进程生效；浏览器半端改动刷新页面即可。
+安装或启用后按 DSH 插件管理器提示重新加载；浏览器端更新后刷新页面即可。终端面板挂载 id 仍为 `terminal`，对应 `package.json` 的 `dsh.gui.mountId`。
 
 ## 已知限制
 
